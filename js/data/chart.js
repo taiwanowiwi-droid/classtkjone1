@@ -1,4 +1,3 @@
-"use strict";
 const DEFAULT_CHART = {
     pembina: {
         role: 'WALI KELAS',

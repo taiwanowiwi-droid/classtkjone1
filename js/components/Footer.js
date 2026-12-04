@@ -1,4 +1,3 @@
-"use strict";
 function Footer({ profile, isCreator, onOpenAdmin, onNavigate }) {
     const [logoBroken, setLogoBroken] = useState(false);
     useEffect(() => {

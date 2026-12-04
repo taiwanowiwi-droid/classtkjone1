@@ -1,4 +1,3 @@
-"use strict";
 function PiketSection({ piketSchedule, isCreator, onSavePiketDay }) {
     const [selectedDay, setSelectedDay] = useState('Senin');
     const [editingItem, setEditingItem] = useState(null);

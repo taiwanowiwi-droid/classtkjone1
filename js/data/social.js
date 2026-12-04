@@ -1,4 +1,3 @@
-"use strict";
 const DEFAULT_SOCIAL_SHOWCASE = {
     heroTitle: 'Welcome To Our Class',
     heroSubtitle: 'Berinovasi Kreativitas Solidaritas tanpa batas!',

@@ -1,4 +1,3 @@
-"use strict";
 const { useState, useEffect, useRef } = React;
 const STORAGE_KEY = 'web_kelas_v3_full_state_v2';
 // Login Creator = nick name + sandi, dicek sebagai satu teks gabungan "nick|sandi".

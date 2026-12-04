@@ -1,4 +1,3 @@
-"use strict";
 function NodeEditorModal({ nodeKey, node, onClose, onSave }) {
     const [role, setRole] = useState((node === null || node === void 0 ? void 0 : node.role) || '');
     const [name, setName] = useState((node === null || node === void 0 ? void 0 : node.name) || '');

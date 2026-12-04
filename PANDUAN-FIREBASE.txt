@@ -1,0 +1,47 @@
+PANDUAN MENGHUBUNGKAN WEB KE FIREBASE (paket Spark / gratis)
+=============================================================
+Hasilnya: foto, jadwal, struktur, profil, dan galeri disimpan di Firestore dan dilihat semua pengunjung.
+Hanya akun Creator yang bisa mengubahnya. Pengunjung tetap bisa kirim pesan anonim dan memberi rating.
+
+LANGKAH (di Firebase Console, https://console.firebase.google.com)
+
+1. Buka project Anda, lalu Build > Authentication > Get started.
+   Tab Sign-in method > Email/Password > Enable > Save.
+
+2. Tab Users > Add user.
+   - Email: 11tkjone@kelas.local
+   - Password: sandi Creator Anda (minimal 6 karakter)
+   Login di web memakai nick name dan sandi. Nick name otomatis jadi email tersebut.
+   Kalau ingin nick name lain, ganti email di langkah ini DAN di firestore.rules (baris isCreator).
+
+3. Build > Firestore Database > Create database.
+   Pilih Production mode, lalu region asia-southeast1 (Singapore) > Create.
+
+4. Tab Rules: hapus isi lama, tempel seluruh isi firebase/firestore.rules, lalu klik Publish.
+
+5. Tab Data > Start collection:
+   - Collection ID: stats
+   - Document ID: rating
+   - Field: total (number) = 5
+   - Field: votes (number) = 1
+   - Save
+   Langkah ini wajib, supaya rating bisa dihitung.
+
+6. Ikon gear > Project settings > General > Your apps > Add app > Web (</>).
+   Salin nilai di dalam firebaseConfig (apiKey, authDomain, projectId, storageBucket,
+   messagingSenderId, appId) ke js/firebase-config.js.
+
+7. Upload seluruh folder web ke Vercel (tanpa folder firebase/ dan node_modules).
+   Buka webnya, klik "Akses Creator", lalu isi nick name dan sandi dari langkah 2.
+
+CATATAN PENTING
+- Batas 1 MB per dokumen Firestore. Setiap bagian data (galeri, polaroid, dst.) disimpan
+  sebagai dokumen sendiri. Jika satu bagian melewati 900 KB, simpan akan gagal. Kurangi
+  jumlah foto atau kompres lebih kecil.
+- Foto diunggah lewat panel Creator disimpan sebagai teks base64 di Firestore. Pakai foto
+  kecil/terkompresi.
+- Pesan anonim belum dibatasi per orang. Jika ada spam, batasi lewat Firebase App Check
+  (perlu paket Blaze untuk beberapa fitur).
+- Setelah login, Creator tetap masuk sampai tab browser ditutup (sessionStorage).
+- Untuk mengganti sandi Creator: Authentication > Users > titik tiga > Reset password,
+  atau ubah langsung di tab Users.

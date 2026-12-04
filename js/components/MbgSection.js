@@ -1,4 +1,3 @@
-"use strict";
 function MbgSection({ mbgSchedule, isCreator, onSaveMbgDay }) {
     const [selectedDay, setSelectedDay] = useState('Senin');
     const [editingItem, setEditingItem] = useState(null);

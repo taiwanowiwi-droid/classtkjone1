@@ -1,4 +1,3 @@
-"use strict";
 function StrukturKelas({ chart, isCreator, onEditNode }) {
     return (React.createElement("section", { className: "space-y-4" },
         React.createElement("div", { className: "text-center" },

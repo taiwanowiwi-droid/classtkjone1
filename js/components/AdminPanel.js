@@ -1,4 +1,3 @@
-"use strict";
 function AdminPanel({ isOpen, onClose, isCreator, onVerifyCode, onLockCreator, profile, onSaveProfile, chart, onSaveChartNode, mbgSchedule, onSaveMbgDay, onResetDemoData, }) {
     var _a, _b, _c, _d;
     const [nickInput, setNickInput] = useState('');

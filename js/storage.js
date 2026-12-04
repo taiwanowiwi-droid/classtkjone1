@@ -1,4 +1,3 @@
-"use strict";
 // Jika data tersimpan punya slot foto kosong, isi dengan foto bawaan (id sama).
 function fillDefaultImages(saved, defaults) {
     return saved.map((item) => {

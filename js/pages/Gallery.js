@@ -1,4 +1,3 @@
-"use strict";
 function Gallery({ items, onAddItem, onDeleteItem, isCreator }) {
     const [title, setTitle] = useState('');
     const [caption, setCaption] = useState('');

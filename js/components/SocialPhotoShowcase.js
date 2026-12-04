@@ -1,4 +1,3 @@
-"use strict";
 function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onOpenAdmin }) {
     var _a, _b;
     const aboutRef = useRef(null);

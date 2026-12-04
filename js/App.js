@@ -1,4 +1,3 @@
-"use strict";
 function App() {
     const [state, setState] = useState(loadInitialState);
     const [activeTab, setActiveTab] = useState('home');

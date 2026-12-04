@@ -1,4 +1,3 @@
-"use strict";
 // Pilih logo/foto dari file perangkat (otomatis diperkecil agar ringan).
 function compressLogoFile(file, maxSize = 360, photo = false) {
     return new Promise((resolve, reject) => {

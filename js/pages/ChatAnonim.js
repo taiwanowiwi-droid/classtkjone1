@@ -1,4 +1,3 @@
-"use strict";
 function ChatAnonim({ messages, onSendMessage, isCreator, onDeleteMessage }) {
     const [text, setText] = useState('');
     const handleSend = (e) => {

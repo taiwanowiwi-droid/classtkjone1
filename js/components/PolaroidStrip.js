@@ -1,4 +1,3 @@
-"use strict";
 function PolaroidStrip({ polaroids, isCreator, onSavePolaroid, heading = 'Galeri Polaroid Gantung' }) {
     const [selected, setSelected] = useState(null);
     const [title, setTitle] = useState('');

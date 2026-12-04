@@ -1,4 +1,3 @@
-"use strict";
 function Schedule({ schedule, isCreator = false, onSaveSchedule }) {
     const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
     const [selectedDay, setSelectedDay] = useState('Senin');

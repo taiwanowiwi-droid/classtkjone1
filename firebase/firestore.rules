@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Hanya akun Creator (11tkjone@kelas.local) yang dianggap Creator
+    function isCreator() {
+      return request.auth != null
+        && request.auth.token.email == '11tkjone@kelas.local';
+    }
+
+    // Data web: semua orang boleh membaca, hanya Creator yang boleh menulis
+    match /site/{key} {
+      allow read: if true;
+      allow write: if isCreator();
+    }
+
+    // Rating: pengunjung boleh menambah satu suara (nilai 1-5), Creator boleh mengubah apa saja
+    match /stats/rating {
+      allow read: if true;
+      allow create, delete: if isCreator();
+      allow update: if isCreator() || (
+        request.resource.data.keys().hasOnly(['total', 'votes'])
+        && request.resource.data.votes == resource.data.votes + 1
+        && request.resource.data.total - resource.data.total >= 1
+        && request.resource.data.total - resource.data.total <= 5
+      );
+    }
+
+    // Pesan anonim: semua orang boleh kirim (maks 300 karakter), hanya Creator yang boleh hapus
+    match /messages/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['text', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 300
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isCreator();
+    }
+  }
+}

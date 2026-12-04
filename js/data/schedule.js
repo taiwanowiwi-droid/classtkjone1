@@ -1,4 +1,3 @@
-"use strict";
 const DEFAULT_SCHEDULE = {
     Senin: [
         { time: '07:00 - 07:45', subject: 'Upacara & Pembiasaan Kelas', teacher: 'Wali Kelas' },

@@ -1,4 +1,3 @@
-"use strict";
 function OrgBox({ node, nodeKey, isCreator, onEditNode, compact = false }) {
     return (React.createElement("button", { type: "button", onClick: () => isCreator && onEditNode(nodeKey), title: isCreator ? 'Klik untuk mengedit kotak ini' : node.role, className: `group flex w-full flex-col overflow-hidden rounded-xl border border-white/25 bg-neutral-950 text-center shadow-lg transition ${isCreator
             ? 'cursor-pointer hover:border-sky-400 hover:shadow-sky-500/10'

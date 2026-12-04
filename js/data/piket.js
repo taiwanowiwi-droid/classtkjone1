@@ -1,4 +1,3 @@
-"use strict";
 const DEFAULT_PIKET_SCHEDULE = [
     {
         id: 'piket-senin',

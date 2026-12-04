@@ -1,4 +1,3 @@
-"use strict";
 function RainbowParticles() {
     const canvasRef = useRef(null);
     useEffect(() => {

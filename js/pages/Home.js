@@ -1,4 +1,3 @@
-"use strict";
 function Home({ profile, polaroids, isCreator, onNavigate, onSavePolaroid, kenangan, onSaveKenangan }) {
     return (React.createElement("section", { className: "space-y-6" },
         React.createElement("div", { className: "rounded-3xl border border-white/10 bg-gradient-to-br from-neutral-950 via-black to-neutral-950 p-6 sm:p-8" },

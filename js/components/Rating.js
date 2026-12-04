@@ -1,4 +1,3 @@
-"use strict";
 function Rating({ rating, onRate }) {
     const average = rating.count > 0 ? (rating.total / rating.count).toFixed(1) : '0.0';
     return (React.createElement("div", { className: "space-y-4 rounded-2xl border border-white/10 bg-neutral-950/90 p-4" },

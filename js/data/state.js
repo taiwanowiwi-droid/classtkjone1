@@ -1,4 +1,3 @@
-"use strict";
 const DEFAULT_STATE = {
     profile: {
         name: 'KELAS V3',

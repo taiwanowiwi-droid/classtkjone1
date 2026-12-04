@@ -1,4 +1,3 @@
-"use strict";
 function TopLeftProfile({ profile, isCreator, onSaveProfile, onOpenAdmin }) {
     const [open, setOpen] = useState(false);
     const [nameInput, setNameInput] = useState(profile.name);

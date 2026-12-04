@@ -1,4 +1,3 @@
-"use strict";
 function Navbar({ activeTab, onSelectTab, theme, onToggleTheme, profile }) {
     const navItems = [
         { id: 'home', label: 'Beranda' },
