@@ -1,0 +1,7 @@
+{
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(supabase|src)/.*", "status": 404 },
+    { "src": "/(PANDUAN-SUPABASE\\.txt|make_publish\\.py|build\\.js|order\\.txt|README\\.txt)", "status": 404 }
+  ]
+}

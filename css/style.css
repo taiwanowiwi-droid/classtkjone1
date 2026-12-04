@@ -1,0 +1,58 @@
+/* Gaya kustom Web Kelas V3 (dipisah dari index.html) */
+
+html,
+body {
+  background-color: #000000 !important;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif !important;
+  overflow-x: hidden;
+}
+
+.rainbow-text {
+  background-image: linear-gradient(
+    90deg,
+    #ff4d6d,
+    #ffbe0b,
+    #38b000,
+    #00bbf9,
+    #9b5de5,
+    #ff4d6d
+  );
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowShift 7s ease infinite;
+}
+
+@keyframes rainbowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== Tema terang / gelap =====
+   Gelap = tampilan asli. Terang = warna dibalik (hitam<->putih), nuansa warna dipertahankan,
+   sedangkan foto & video dikembalikan ke warna aslinya. */
+html.light {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.light img,
+html.light video,
+html.light .theme-keep {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Elemen yang dikembalikan ke warna asli: gambar di dalamnya tidak dibalik lagi */
+html.light .theme-keep img,
+html.light .theme-keep video {
+  filter: none;
+}
+

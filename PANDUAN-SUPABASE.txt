@@ -1,0 +1,38 @@
+PANDUAN MENGHUBUNGKAN WEB KE SUPABASE (gratis)
+==============================================
+Hasilnya: isi web (foto, jadwal, struktur, profil, galeri) disimpan di server dan dilihat SEMUA
+pengunjung. Yang bisa mengubahnya hanya orang yang memasukkan kode Creator (dicek di server).
+Pengunjung biasa tetap bisa kirim pesan anonim dan memberi rating.
+
+LANGKAH
+1. Daftar di https://supabase.com lalu buat project baru (gratis). Simpan password database-nya.
+2. Buka menu "SQL Editor" > New query.
+3. Buka file  supabase/setup.sql  di folder ini. Cari tulisan  GANTI-KODE-INI  lalu ganti dengan
+   kode Creator pilihanmu (minimal 8 karakter, panjang, sulit ditebak). Salin SELURUH isi file,
+   tempel di SQL Editor, tekan Run. Pastikan tidak ada pesan error merah.
+4. Buka  Project Settings > API  (atau "API Keys"). Salin:
+     - Project URL            (contoh: https://abcdefgh.supabase.co)
+     - anon public key  /  publishable key
+5. Buka file  js/supabase-config.js  dan tempel keduanya di supabaseUrl dan supabaseAnonKey.
+   JANGAN pakai service_role / secret key di sini.
+6. Upload seluruh folder web ke hosting, buka webnya, klik "Akses Creator", masukkan kode dari langkah 3.
+   Setiap perubahan Creator tersimpan otomatis (lihat tulisan "Tersimpan di server" di pojok kiri bawah).
+
+MENGGANTI KODE CREATOR
+Jalankan di SQL Editor:
+  update public.site_secret
+     set code_hash = extensions.crypt('KODE-BARU-KAMU', extensions.gen_salt('bf'))
+   where id = 1;
+
+CATATAN PENTING
+- Kode Creator TIDAK ada di file web. Hanya hash bcrypt di database, dan dicek oleh server.
+- Key anon/publishable memang boleh terlihat publik; tabel dikunci sehingga key itu tidak bisa
+  membaca atau menulis data kecuali lewat fungsi yang sudah dibatasi di setup.sql.
+- Di mode server, kode Creator membedakan huruf besar/kecil dan salah kode ditahan 1 detik
+  (memperlambat tebak-tebakan). Tetap pakai kode yang panjang.
+- Setelah login, kode Creator hanya disimpan di memori halaman. Refresh halaman = masuk lagi.
+- Galeri di mode server hanya bisa ditambah/dihapus Creator (agar tidak disalahgunakan).
+- Foto yang diunggah lewat panel Creator disimpan sebagai teks di database. Gunakan foto kecil/
+  terkompresi; untuk foto banyak/besar, taruh file di folder assets/img lalu isi nama filenya.
+- Rating tidak bisa dibatasi per orang (web tanpa login); pesan dibatasi 30 pesan/menit total.
+- Jika js/supabase-config.js dikosongkan, web otomatis kembali ke mode lokal (data hanya di browser).
