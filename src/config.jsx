@@ -5,7 +5,7 @@ const STORAGE_KEY = 'web_kelas_v3_full_state_v2';
 // Yang disimpan hanya hash SHA-256-nya. Untuk mengganti: buka web, tekan F12 > Console, ketik:
 //   sha256Hex('nick-baru|sandi-baru')
 // lalu tempel hasilnya di bawah ini (huruf kecil semua).
-const CREATOR_PASSCODE_HASH = '9caad31f210ebd158328a631bf96b1c57b375bfba3c149b8f48805bf96f57793';
+const CREATOR_PASSCODE_HASH = '4664b86f4f3a71df0e4c0f2ffc192d40c9af94a01b0a06f58480645e0ab60440';
 
 // SHA-256 murni JS (tidak bergantung crypto.subtle, jadi aman di http/file).
 function sha256Hex(str) {
