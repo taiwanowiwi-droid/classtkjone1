@@ -30,7 +30,7 @@ function Footer({ profile, isCreator, onOpenAdmin, onNavigate }) {
   const linkClass = 'text-left text-xs text-neutral-400 hover:text-white';
 
   return (
-    <footer className="mt-14 border-t border-white/10 bg-neutral-950/95 py-10 text-xs text-neutral-400">
+    <footer className="theme-keep mt-14 border-t border-white/10 bg-transparent py-10 text-xs text-neutral-400">
       <div className="mx-auto max-w-5xl px-4">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
           {kolom.map((k) => (

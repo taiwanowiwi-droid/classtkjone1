@@ -263,13 +263,13 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
   };
 
   return (
-    <section className="space-y-0 overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/90">
+    <section className="theme-keep space-y-0 overflow-hidden rounded-3xl border border-neutral-300 bg-neutral-200 shadow-xl">
       {/* Bagian Atas: Sambutan + Bingkai HP Galeri Foto */}
       <div className="p-6 sm:p-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="space-y-3.5 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-neutral-300">
+              <span className="inline-block rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-[11px] text-neutral-700">
                 Galeri & Profil Sosial Kelas
               </span>
               {isCreator && (
@@ -295,10 +295,10 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
             <h1 className="text-3xl font-extrabold tracking-tight rainbow-text sm:text-4xl">
               {showcase.heroTitle}
             </h1>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-neutral-900">
               {showcase.heroSubtitle}
             </p>
-            <p className="max-w-xl text-xs leading-relaxed text-neutral-300 sm:text-sm">
+            <p className="max-w-xl text-xs leading-relaxed text-neutral-700 sm:text-sm">
               {showcase.heroDesc}
             </p>
 
@@ -309,14 +309,14 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
                 )}/`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block rounded-xl border-2 border-white/80 bg-transparent px-6 py-2.5 text-xs font-bold tracking-wide text-white transition hover:bg-white hover:text-black"
+                className="inline-block rounded-xl border-2 border-neutral-900 bg-transparent px-6 py-2.5 text-xs font-bold tracking-wide text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
               >
                 {showcase.ctaText}
               </a>
               <button
                 type="button"
                 onClick={handleQuickEditClick}
-                className="rounded-xl border-2 border-sky-400/80 bg-sky-500/15 px-6 py-2.5 text-xs font-bold tracking-wide text-sky-300 transition hover:bg-sky-400 hover:text-black"
+                className="rounded-xl border-2 border-sky-500/80 bg-sky-100 px-6 py-2.5 text-xs font-bold tracking-wide text-sky-700 transition hover:bg-sky-400 hover:text-black"
               >
                 Edit
               </button>
@@ -671,7 +671,7 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
         </div>
 
         {/* Pengganti About: Foto Ditandai & akun Instagram teman */}
-      <div ref={aboutRef} className="mt-8 border-t border-white/10 pt-7">
+      <div ref={aboutRef} className="mt-8 border-t border-neutral-200 pt-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold rainbow-text">Foto Ditandai &amp; Akun Teman</h2>
@@ -691,12 +691,12 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
         {taggedPosts.length > 0 ? (
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {taggedPosts.map((post) => (
-              <article key={post.id} className="overflow-hidden rounded-2xl border border-white/10 bg-black">
+              <article key={post.id} className="theme-keep overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md">
                 <button
                   type="button"
                   onClick={() => openTaggedEditor(post)}
                   disabled={!isCreator}
-                  className="block aspect-[4/3] w-full bg-neutral-900 focus:outline-none"
+                  className="block aspect-[4/3] w-full bg-[linear-gradient(to_bottom,#ffffff_0%,#eef6fa_40%,#bcd9e8_75%,#7fb0c9_100%)] focus:outline-none"
                 >
                   {post.imageUrl ? (
                     <img src={post.imageUrl} alt={post.caption} className="h-full w-full object-cover" />
@@ -716,7 +716,7 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
                           href={`https://www.instagram.com/${t.replace(/^@+/, '')}/`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-full border border-sky-400/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/25 hover:text-sky-200"
+                          className="rounded-full border border-sky-400/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 hover:bg-sky-500/25 hover:text-sky-900"
                         >
                           {t}
                         </a>
@@ -729,7 +729,7 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
                     <button
                       type="button"
                       onClick={() => openTaggedEditor(post)}
-                      className="text-[11px] font-semibold text-sky-300 hover:text-sky-200"
+                      className="text-[11px] font-semibold text-sky-700 hover:text-sky-900"
                     >
                       Edit
                     </button>

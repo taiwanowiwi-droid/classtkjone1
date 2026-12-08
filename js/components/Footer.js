@@ -25,7 +25,7 @@ function Footer({ profile, isCreator, onOpenAdmin, onNavigate }) {
         },
     ];
     const linkClass = 'text-left text-xs text-neutral-400 hover:text-white';
-    return (React.createElement("footer", { className: "mt-14 border-t border-white/10 bg-neutral-950/95 py-10 text-xs text-neutral-400" },
+    return (React.createElement("footer", { className: "theme-keep mt-14 border-t border-white/10 bg-transparent py-10 text-xs text-neutral-400" },
         React.createElement("div", { className: "mx-auto max-w-5xl px-4" },
             React.createElement("div", { className: "grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4" },
                 kolom.map((k) => (React.createElement("div", { key: k.judul },

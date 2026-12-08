@@ -10,7 +10,7 @@ function StrukturKelas({ chart, isCreator, onEditNode }) {
         </p>
       </div>
 
-      <div className="rounded-3xl border border-white/10 bg-neutral-950/90 p-5 sm:p-7">
+      <div className="p-5 sm:p-7">
         <StrukturPiketChart
           chart={chart}
           isCreator={isCreator}

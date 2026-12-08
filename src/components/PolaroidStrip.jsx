@@ -28,44 +28,32 @@ function PolaroidStrip({ polaroids, isCreator, onSavePolaroid, heading = 'Galeri
 
   return (
     <>
-      <div className="rounded-3xl border border-white/10 bg-neutral-950/90 p-5 sm:p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-bold rainbow-text">
-              {heading}
-            </h2>
-            <p className="text-xs text-neutral-400">
-              {isCreator
-                ? 'Mode Creator aktif: klik bingkai polaroid mana pun untuk mengedit foto, judul, atau catatan.'
-                : 'Klik bingkai polaroid untuk melihat detail (hanya Creator yang dapat mengedit).'}
-            </p>
-          </div>
+      <div className="px-1 sm:px-2">
+        <div className="mb-10 text-center">
+          <h2 className="text-2xl font-extrabold tracking-tight rainbow-text sm:text-3xl">
+            {heading}
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-xs text-neutral-400 sm:text-sm">
+            {isCreator
+              ? 'Mode Creator aktif: klik foto mana pun untuk mengedit foto, judul, atau catatan.'
+              : 'Klik foto untuk melihat detail (hanya Creator yang dapat mengedit).'}
+          </p>
           {isCreator && (
-            <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
+            <span className="mt-3 inline-block rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
               Creator Bisa Edit
             </span>
           )}
         </div>
 
-        <div className="relative pt-5 pb-2">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-2 top-5 h-[2px] rounded-full bg-amber-200/45"
-          />
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {polaroids.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => openItem(item)}
-                className={`theme-keep group relative flex flex-col items-center rounded-xl bg-neutral-200 p-2.5 pb-4 text-left text-neutral-900 shadow-xl transition duration-200 hover:-translate-y-1 ${item.tilt || ''}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="mb-1.5 h-4 w-2.5 rounded-xs border border-amber-900/40 bg-amber-600 shadow-xs"
-                />
-
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {polaroids.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => openItem(item)}
+              className="group flex flex-col items-center text-center"
+            >
+              <div className="theme-keep w-full overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-sky-100 transition duration-300 group-hover:-translate-y-1">
                 {item.imageUrl ? (
                   <img
                     src={item.imageUrl}
@@ -73,30 +61,27 @@ function PolaroidStrip({ polaroids, isCreator, onSavePolaroid, heading = 'Galeri
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}
-                    className="aspect-square w-full rounded-xs bg-black object-cover"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                 ) : (
-                  <div className="flex aspect-square w-full flex-col items-center justify-center rounded-xs bg-black px-2 text-center">
-                    <span className="text-xs font-extrabold rainbow-text">
-                      {item.title}
-                    </span>
-                    <span className="mt-1 line-clamp-2 text-[10px] text-neutral-400">
-                      {item.caption}
-                    </span>
+                  <div
+                    className="flex aspect-[4/3] w-full items-center justify-center"
+                    style={{ background: 'linear-gradient(to bottom, #ffffff 0%, #eef6fa 40%, #bcd9e8 75%, #7fb0c9 100%)' }}
+                  >
+                    <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-sky-900/80">Foto belum diunggah</span>
                   </div>
                 )}
+              </div>
 
-                <div className="mt-2.5 w-full px-0.5">
-                  <p className="truncate text-xs font-bold text-neutral-900">
-                    {item.title}
-                  </p>
-                  <p className="truncate text-[10px] text-neutral-600">
-                    {item.date}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
+              <h3 className="mt-5 text-xl font-bold text-white sm:text-2xl">
+                {item.title}
+              </h3>
+              <p className="mx-auto mt-2 max-w-xs text-sm text-neutral-400">
+                {item.caption}
+              </p>
+              <p className="mt-1 text-xs text-neutral-500">{item.date}</p>
+            </button>
+          ))}
         </div>
       </div>
 

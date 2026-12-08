@@ -2,9 +2,6 @@ function App() {
   const [state, setState] = useState(loadInitialState);
   const [activeTab, setActiveTab] = useState('home');
   const [isCreator, setIsCreator] = useState(false);
-  const [theme, setTheme] = useState(() =>
-    document.documentElement.classList.contains('light') ? 'light' : 'dark'
-  );
   const [adminOpen, setAdminOpen] = useState(false);
   const [editingNodeKey, setEditingNodeKey] = useState(null);
 
@@ -31,17 +28,6 @@ function App() {
   useEffect(() => {
     document.title = `${state.profile.name || 'Kelas'} — Portal Kelas`;
   }, [state.profile.name]);
-
-  const handleToggleTheme = () => {
-    const next = theme === 'light' ? 'dark' : 'light';
-    document.documentElement.classList.toggle('light', next === 'light');
-    try {
-      localStorage.setItem('web_kelas_theme', next);
-    } catch {
-      // Abaikan error penyimpanan browser
-    }
-    setTheme(next);
-  };
 
   const showNotice = (msg) => {
     setNotice(msg);
@@ -294,7 +280,7 @@ function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-black text-white pb-16 md:pb-0">
+    <div className="relative min-h-screen text-white pb-16 md:pb-0">
       {remoteStatus === 'loading' && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black">
           <p className="text-sm font-semibold rainbow-text">Memuat data kelas...</p>
@@ -348,8 +334,6 @@ function App() {
       <Navbar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
         profile={state.profile}
       />
 
@@ -373,7 +357,7 @@ function App() {
           />
         )}
         {activeTab === 'structure' && (
-          <StrukturKelas
+          <StrukturKelasPoster
             chart={state.chart}
             isCreator={isCreator}
             onEditNode={(key) => setEditingNodeKey(key)}

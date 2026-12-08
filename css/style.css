@@ -1,11 +1,37 @@
 /* Gaya kustom Web Kelas V3 (dipisah dari index.html) */
 
-html,
-body {
+html {
   background-color: #000000 !important;
+}
+
+body {
+  /* transparan agar gambar latar di bawah (body::before) terlihat */
+  background-color: transparent !important;
   color: #ffffff;
   font-family: 'Inter', sans-serif !important;
   overflow-x: hidden;
+}
+
+/* ===== Latar belakang gambar =====
+   Layar HP (vertikal) memakai gambar vertikal, laptop/PC (horizontal) memakai gambar horizontal. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('../assets/img/bg-desktop.jpg') center / cover no-repeat;
+}
+
+@media (max-width: 767px), (orientation: portrait) {
+  body::before {
+    background-image: url('../assets/img/bg-mobile.jpg');
+  }
+}
+
+/* Mode terang membalik seluruh halaman, jadi lapisan latar dibalik lagi agar warnanya tetap asli */
+html.light body::before {
+  filter: brightness(1.136) invert(1) hue-rotate(180deg);
 }
 
 .rainbow-text {
@@ -41,13 +67,13 @@ body {
    Gelap = tampilan asli. Terang = warna dibalik (hitam<->putih), nuansa warna dipertahankan,
    sedangkan foto & video dikembalikan ke warna aslinya. */
 html.light {
-  filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg) brightness(0.88);
 }
 
 html.light img,
 html.light video,
 html.light .theme-keep {
-  filter: invert(1) hue-rotate(180deg);
+  filter: brightness(1.136) invert(1) hue-rotate(180deg);
 }
 
 /* Elemen yang dikembalikan ke warna asli: gambar di dalamnya tidak dibalik lagi */

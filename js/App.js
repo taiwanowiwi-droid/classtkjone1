@@ -2,7 +2,6 @@ function App() {
     const [state, setState] = useState(loadInitialState);
     const [activeTab, setActiveTab] = useState('home');
     const [isCreator, setIsCreator] = useState(false);
-    const [theme, setTheme] = useState(() => document.documentElement.classList.contains('light') ? 'light' : 'dark');
     const [adminOpen, setAdminOpen] = useState(false);
     const [editingNodeKey, setEditingNodeKey] = useState(null);
     // --- Status server ---
@@ -27,17 +26,6 @@ function App() {
     useEffect(() => {
         document.title = `${state.profile.name || 'Kelas'} — Portal Kelas`;
     }, [state.profile.name]);
-    const handleToggleTheme = () => {
-        const next = theme === 'light' ? 'dark' : 'light';
-        document.documentElement.classList.toggle('light', next === 'light');
-        try {
-            localStorage.setItem('web_kelas_theme', next);
-        }
-        catch {
-            // Abaikan error penyimpanan browser
-        }
-        setTheme(next);
-    };
     const showNotice = (msg) => {
         setNotice(msg);
         setTimeout(() => setNotice(''), 3500);
@@ -287,7 +275,7 @@ function App() {
         }
         setState(DEFAULT_STATE);
     };
-    return (React.createElement("div", { className: "relative min-h-screen bg-black text-white pb-16 md:pb-0" },
+    return (React.createElement("div", { className: "relative min-h-screen text-white pb-16 md:pb-0" },
         remoteStatus === 'loading' && (React.createElement("div", { className: "fixed inset-0 z-[100] flex items-center justify-center bg-black" },
             React.createElement("p", { className: "text-sm font-semibold rainbow-text" }, "Memuat data kelas..."))),
         REMOTE_ENABLED && (isCreator || remoteStatus === 'error' || notice) && (React.createElement("div", { className: "fixed bottom-20 left-3 z-50 flex max-w-[85vw] flex-col gap-2 md:bottom-4" },
@@ -303,11 +291,11 @@ function App() {
                 saveStatus === 'error' && (React.createElement("button", { type: "button", onClick: () => setSaveTick((n) => n + 1), className: "rounded-lg bg-white/10 px-2 py-0.5 font-semibold text-sky-300 hover:bg-white/20" }, "Coba lagi")))))),
         React.createElement(RainbowParticles, null),
         React.createElement(TopLeftProfile, { profile: state.profile, isCreator: isCreator, onSaveProfile: handleSaveProfile, onOpenAdmin: () => setAdminOpen(true) }),
-        React.createElement(Navbar, { activeTab: activeTab, onSelectTab: setActiveTab, theme: theme, onToggleTheme: handleToggleTheme, profile: state.profile }),
+        React.createElement(Navbar, { activeTab: activeTab, onSelectTab: setActiveTab, profile: state.profile }),
         React.createElement("main", { className: "relative z-10 mx-auto max-w-5xl px-4 pt-6" },
             activeTab === 'home' && (React.createElement(Home, { profile: state.profile, polaroids: state.polaroids, isCreator: isCreator, onNavigate: setActiveTab, onSavePolaroid: handleSavePolaroid, kenangan: state.kenangan, onSaveKenangan: handleSaveKenangan })),
             activeTab === 'schedule' && (React.createElement(Schedule, { schedule: state.schedule, isCreator: isCreator, onSaveSchedule: handleSaveSchedule })),
-            activeTab === 'structure' && (React.createElement(StrukturKelas, { chart: state.chart, isCreator: isCreator, onEditNode: (key) => setEditingNodeKey(key) })),
+            activeTab === 'structure' && (React.createElement(StrukturKelasPoster, { chart: state.chart, isCreator: isCreator, onEditNode: (key) => setEditingNodeKey(key) })),
             activeTab === 'gallery' && (React.createElement(Gallery, { items: state.gallery, onAddItem: handleAddGallery, onDeleteItem: handleDeleteGallery, isCreator: isCreator })),
             activeTab === 'community' && (React.createElement("section", { className: "space-y-4" },
                 React.createElement("div", null,

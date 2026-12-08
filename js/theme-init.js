@@ -1,10 +1,4 @@
-/* Terapkan tema tersimpan sebelum halaman digambar (mencegah kedip). Default: gelap. */
+/* Tema terang dipakai di seluruh website. */
 (function () {
-  try {
-    if (localStorage.getItem('web_kelas_theme') === 'light') {
-      document.documentElement.classList.add('light');
-    }
-  } catch (e) {
-    /* abaikan */
-  }
+  document.documentElement.classList.add('light');
 })();
