@@ -2,6 +2,7 @@ function AdminPanel({ isOpen, onClose, isCreator, onVerifyCode, onLockCreator, p
     var _a, _b, _c, _d;
     const [nickInput, setNickInput] = useState('');
     const [passcodeInput, setPasscodeInput] = useState('');
+    const [showPasscode, setShowPasscode] = useState(false);
     const [checking, setChecking] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
     const [activeSection, setActiveSection] = useState('struktur');
@@ -119,7 +120,12 @@ function AdminPanel({ isOpen, onClose, isCreator, onVerifyCode, onLockCreator, p
             !isCreator ? (React.createElement("form", { onSubmit: handleUnlock, className: "mt-4 space-y-3" },
                 React.createElement("p", { className: "text-xs text-neutral-300" }, "Masuk dengan nick name dan sandi Creator untuk membuka akses edit penuh:"),
                 React.createElement("input", { type: "text", value: nickInput, onChange: (e) => setNickInput(e.target.value), placeholder: "Nick name Creator", autoComplete: "username", className: "w-full rounded-xl border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none focus:border-fuchsia-400" }),
-                React.createElement("input", { type: "password", value: passcodeInput, onChange: (e) => setPasscodeInput(e.target.value), placeholder: "Sandi Creator", autoComplete: "current-password", className: "w-full rounded-xl border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none focus:border-fuchsia-400" }),
+                React.createElement("div", { className: "relative" },
+                    React.createElement("input", { type: showPasscode ? "text" : "password", value: passcodeInput, onChange: (e) => setPasscodeInput(e.target.value), placeholder: "Sandi Creator", autoComplete: "current-password", className: "w-full rounded-xl border border-white/15 bg-black py-2 pl-3 pr-10 text-xs text-white outline-none focus:border-fuchsia-400" }),
+                    React.createElement("button", { type: "button", onClick: () => setShowPasscode((v) => !v), "aria-label": showPasscode ? "Sembunyikan sandi" : "Tampilkan sandi", title: showPasscode ? "Sembunyikan sandi" : "Tampilkan sandi", className: "absolute inset-y-0 right-0 flex w-10 items-center justify-center text-neutral-400 hover:text-white" },
+                        showPasscode
+                            ? React.createElement("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, React.createElement("path", { d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" }), React.createElement("line", { x1: 1, y1: 1, x2: 23, y2: 23 }))
+                            : React.createElement("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, React.createElement("path", { d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" }), React.createElement("circle", { cx: 12, cy: 12, r: 3 })))),
                 errorMsg && React.createElement("p", { className: "text-xs text-rose-400" }, errorMsg),
                 React.createElement("button", { type: "submit", disabled: checking, className: "w-full rounded-xl bg-white py-2 text-xs font-semibold text-black hover:bg-neutral-200 disabled:opacity-60" }, checking ? 'Memeriksa...' : 'Aktifkan Mode Creator'))) : (React.createElement("div", { className: "mt-4 space-y-4" },
                 React.createElement("div", { className: "flex flex-wrap items-center justify-between gap-2" },
