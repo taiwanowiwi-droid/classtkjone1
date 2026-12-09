@@ -12,8 +12,8 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== Latar belakang gambar =====
-   Layar HP (vertikal) memakai gambar vertikal, laptop/PC (horizontal) memakai gambar horizontal. */
+/* ===== Latar belakang gradasi ungu-biru =====
+   Gambar dipasang sebagai lapisan tetap di belakang seluruh halaman. */
 body::before {
   content: "";
   position: fixed;
@@ -23,32 +23,39 @@ body::before {
   background: url('../assets/img/bg-desktop.jpg') center / cover no-repeat;
 }
 
-@media (max-width: 767px), (orientation: portrait) {
-  body::before {
-    background-image: url('../assets/img/bg-mobile.jpg');
-  }
-}
-
 /* Mode terang membalik seluruh halaman, jadi lapisan latar dibalik lagi agar warnanya tetap asli */
 html.light body::before {
-  filter: brightness(1.136) invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg);
 }
 
+/* Judul memakai gaya huruf dekoratif (Rye) */
+h1,
+h2,
+h3 {
+  font-family: 'Rye', serif !important;
+}
+
+/* Teks biru cerah (terlihat jelas di latar putih maupun gelap) */
 .rainbow-text {
+  font-family: 'Rye', serif !important;
   background-image: linear-gradient(
     90deg,
-    #ff4d6d,
-    #ffbe0b,
-    #38b000,
-    #00bbf9,
-    #9b5de5,
-    #ff4d6d
+    #0369a1,
+    #0ea5e9,
+    #2563eb,
+    #0284c7,
+    #0369a1
   );
   background-size: 250% 250%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: rainbowShift 7s ease infinite;
+}
+
+/* Saat mode terang, warna teks dikembalikan ke warna asli (biru muda & putih) */
+html.light .rainbow-text {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 @keyframes rainbowShift {
@@ -67,13 +74,13 @@ html.light body::before {
    Gelap = tampilan asli. Terang = warna dibalik (hitam<->putih), nuansa warna dipertahankan,
    sedangkan foto & video dikembalikan ke warna aslinya. */
 html.light {
-  filter: invert(1) hue-rotate(180deg) brightness(0.88);
+  filter: invert(1) hue-rotate(180deg);
 }
 
 html.light img,
 html.light video,
 html.light .theme-keep {
-  filter: brightness(1.136) invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg);
 }
 
 /* Elemen yang dikembalikan ke warna asli: gambar di dalamnya tidak dibalik lagi */

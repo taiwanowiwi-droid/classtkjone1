@@ -1,4 +1,4 @@
-function Schedule({ schedule, isCreator = false, onSaveSchedule }) {
+function Schedule({ schedule, isCreator = false, onSaveSchedule, materi = {}, onSaveMateri }) {
     const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
     const [selectedDay, setSelectedDay] = useState('Senin');
     const [draft, setDraft] = useState(null); // null = tidak sedang mengedit
@@ -73,5 +73,6 @@ function Schedule({ schedule, isCreator = false, onSaveSchedule }) {
                             React.createElement("td", { className: "px-3 py-2 text-right align-top" },
                                 React.createElement("button", { type: "button", onClick: () => hapusBaris(idx), className: "rounded-lg border border-rose-400/30 bg-rose-500/10 px-2.5 py-1.5 text-xs text-rose-300 hover:bg-rose-500/20" }, "Hapus"))))))),
             editing && (React.createElement("div", { className: "border-t border-white/10 p-3" },
-                React.createElement("button", { type: "button", onClick: tambahBaris, className: "rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-neutral-200 hover:bg-white/10" }, "+ Tambah Baris"))))));
+                React.createElement("button", { type: "button", onClick: tambahBaris, className: "rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-neutral-200 hover:bg-white/10" }, "+ Tambah Baris")))),
+        React.createElement(MateriPanel, { day: selectedDay, materi: materi[selectedDay] || {}, isCreator: isCreator, onSave: (val) => onSaveMateri && onSaveMateri(selectedDay, val) })));
 }

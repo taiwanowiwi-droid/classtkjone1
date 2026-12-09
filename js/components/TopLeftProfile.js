@@ -20,10 +20,10 @@ function TopLeftProfile({ profile, isCreator, onSaveProfile, onOpenAdmin }) {
         setOpen(false);
     };
     return (React.createElement(React.Fragment, null,
-        React.createElement("button", { type: "button", onClick: () => setOpen((prev) => !prev), className: "fixed top-3 left-3 z-40 flex items-center gap-2.5 rounded-full border border-white/15 bg-neutral-950/95 px-2.5 py-1.5 text-left shadow-lg backdrop-blur-md transition hover:border-white/35", "aria-label": "Buka profil pojok kiri atas" },
+        React.createElement("button", { type: "button", onClick: () => setOpen((prev) => !prev), className: "fixed top-1 left-3 z-40 flex items-center gap-2.5 rounded-full border border-white/15 bg-neutral-950/95 px-2.5 py-1.5 text-left shadow-lg backdrop-blur-md transition hover:border-white/35", "aria-label": "Buka profil pojok kiri atas" },
             profile.avatar ? (React.createElement("img", { src: profile.avatar, alt: profile.name, onError: (e) => {
                     e.currentTarget.style.display = 'none';
-                }, className: "h-8 w-8 rounded-full object-cover ring-1 ring-white/25" })) : (React.createElement("span", { className: "flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-xs font-bold rainbow-text ring-1 ring-white/20" }, (profile.name || 'K').slice(0, 2).toUpperCase())),
+                }, className: "h-8 w-8 rounded-full object-contain bg-black/40 p-0.5 ring-1 ring-white/25" })) : (React.createElement("span", { className: "flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-xs font-bold rainbow-text ring-1 ring-white/20" }, (profile.name || 'K').slice(0, 2).toUpperCase())),
             React.createElement("div", { className: "pr-1 leading-tight" },
                 React.createElement("p", { className: "max-w-[115px] truncate text-xs font-bold rainbow-text" }, profile.name),
                 React.createElement("p", { className: "max-w-[115px] truncate text-[10px] text-neutral-400" }, isCreator ? 'Creator • Akses Penuh' : profile.tagline))),

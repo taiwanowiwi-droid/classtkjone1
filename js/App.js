@@ -196,6 +196,19 @@ function App() {
             schedule: { ...prev.schedule, [day]: rows },
         }));
     };
+    const handleSaveFasilitas = (next) => {
+        if (!isCreator)
+            return;
+        setState((prev) => ({ ...prev, fasilitas: next }));
+    };
+    const handleSaveMateri = (day, value) => {
+        if (!isCreator)
+            return;
+        setState((prev) => ({
+            ...prev,
+            materi: { ...(prev.materi || {}), [day]: value },
+        }));
+    };
     const handleAddGallery = (item) => {
         if (REMOTE_ENABLED && !isCreator)
             return; // mode server: galeri hanya diubah Creator
@@ -293,8 +306,8 @@ function App() {
         React.createElement(TopLeftProfile, { profile: state.profile, isCreator: isCreator, onSaveProfile: handleSaveProfile, onOpenAdmin: () => setAdminOpen(true) }),
         React.createElement(Navbar, { activeTab: activeTab, onSelectTab: setActiveTab, profile: state.profile }),
         React.createElement("main", { className: "relative z-10 mx-auto max-w-5xl px-4 pt-6" },
-            activeTab === 'home' && (React.createElement(Home, { profile: state.profile, polaroids: state.polaroids, isCreator: isCreator, onNavigate: setActiveTab, onSavePolaroid: handleSavePolaroid, kenangan: state.kenangan, onSaveKenangan: handleSaveKenangan })),
-            activeTab === 'schedule' && (React.createElement(Schedule, { schedule: state.schedule, isCreator: isCreator, onSaveSchedule: handleSaveSchedule })),
+            activeTab === 'home' && (React.createElement(Home, { profile: state.profile, polaroids: state.polaroids, isCreator: isCreator, onNavigate: setActiveTab, onSavePolaroid: handleSavePolaroid, kenangan: state.kenangan, onSaveKenangan: handleSaveKenangan, fasilitas: state.fasilitas, onSaveFasilitas: handleSaveFasilitas })),
+            activeTab === 'schedule' && (React.createElement(Schedule, { schedule: state.schedule, isCreator: isCreator, onSaveSchedule: handleSaveSchedule, materi: state.materi || {}, onSaveMateri: handleSaveMateri })),
             activeTab === 'structure' && (React.createElement(StrukturKelasPoster, { chart: state.chart, isCreator: isCreator, onEditNode: (key) => setEditingNodeKey(key) })),
             activeTab === 'gallery' && (React.createElement(Gallery, { items: state.gallery, onAddItem: handleAddGallery, onDeleteItem: handleDeleteGallery, isCreator: isCreator })),
             activeTab === 'community' && (React.createElement("section", { className: "space-y-4" },
@@ -307,6 +320,7 @@ function App() {
             activeTab === 'mbg' && (React.createElement(MbgSection, { mbgSchedule: state.mbgSchedule, isCreator: isCreator, onSaveMbgDay: handleSaveMbgDay })),
             activeTab === 'piket' && (React.createElement(PiketSection, { piketSchedule: state.piketSchedule, isCreator: isCreator, onSavePiketDay: handleSavePiketDay })),
             activeTab === 'showcase' && (React.createElement(SocialPhotoShowcase, { showcase: state.socialShowcase, profile: state.profile, isCreator: isCreator, onSaveShowcase: handleSaveShowcase, onOpenAdmin: () => setAdminOpen(true) }))),
+        activeTab === 'home' ? React.createElement(CtaBand, { profile: state.profile }) : React.createElement("div", { className: "h-14" }),
         React.createElement(Footer, { onNavigate: setActiveTab, profile: state.profile, isCreator: isCreator, onOpenAdmin: () => setAdminOpen(true) }),
         React.createElement(BottomNav, { activeTab: activeTab, onSelectTab: setActiveTab }),
         React.createElement(AdminPanel, { isOpen: adminOpen, onClose: () => setAdminOpen(false), isCreator: isCreator, onVerifyCode: handleVerifyCode, onLockCreator: handleLockCreator, profile: state.profile, onSaveProfile: handleSaveProfile, chart: state.chart, onSaveChartNode: handleSaveChartNode, mbgSchedule: state.mbgSchedule, onSaveMbgDay: handleSaveMbgDay, onResetDemoData: handleResetDemoData }),

@@ -54,4 +54,14 @@ const DEFAULT_CHART = {
         name: 'Tim Piket Pendidikan',
         note: 'Belajar & Tugas Mapel',
     },
+    seksiHumas: {
+        role: 'SEKSI HUMAS',
+        name: 'Tim Piket Humas',
+        note: 'Hubungan Masyarakat & Informasi',
+    },
+    seksiPerlengkapan: {
+        role: 'SEKSI PERLENGKAPAN',
+        name: 'Tim Piket Perlengkapan',
+        note: 'Alat & Fasilitas Kelas',
+    },
 };

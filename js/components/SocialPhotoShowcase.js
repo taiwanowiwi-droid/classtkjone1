@@ -262,7 +262,7 @@ function SocialPhotoShowcase({ showcase, profile, isCreator, onSaveShowcase, onO
     };
     return (React.createElement("section", { className: "theme-keep space-y-0 overflow-hidden rounded-3xl border border-neutral-300 bg-neutral-200 shadow-xl" },
         React.createElement("div", { className: "p-6 sm:p-8" },
-            React.createElement("div", { className: "grid items-center gap-8 lg:grid-cols-12" },
+            React.createElement("div", { className: "grid items-start gap-8 lg:grid-cols-12" },
                 React.createElement("div", { className: "space-y-3.5 lg:col-span-7" },
                     React.createElement("div", { className: "flex flex-wrap items-center gap-2" },
                         React.createElement("span", { className: "inline-block rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-[11px] text-neutral-700" }, "Galeri & Profil Sosial Kelas"),

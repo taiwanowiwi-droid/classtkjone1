@@ -30,6 +30,10 @@ function normalizeState(parsed) {
                 ? parsed.kenangan
                 : DEFAULT_KENANGAN,
             schedule: { ...DEFAULT_SCHEDULE, ...(parsed.schedule || {}) },
+            materi: { ...(parsed.materi || {}) },
+            fasilitas: parsed.fasilitas && Array.isArray(parsed.fasilitas.items) && parsed.fasilitas.items.length
+                ? { ...DEFAULT_STATE.fasilitas, ...parsed.fasilitas }
+                : DEFAULT_STATE.fasilitas,
             mbgSchedule: Array.isArray(parsed.mbgSchedule) && parsed.mbgSchedule.length > 0
                 ? parsed.mbgSchedule
                 : DEFAULT_MBG_SCHEDULE,
