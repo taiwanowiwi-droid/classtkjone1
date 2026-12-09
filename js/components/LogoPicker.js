@@ -25,7 +25,7 @@ function compressLogoFile(file, maxSize = 360, photo = false) {
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 // PNG/WEBP/GIF dipertahankan sebagai PNG agar bagian transparan logo tidak jadi hitam.
                 const keepAlpha = !photo && /png|webp|gif|svg/i.test(file.type);
-                resolve(keepAlpha ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', photo ? 0.92 : 0.88));
+                resolve(keepAlpha ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', photo ? 0.9 : 0.88));
             };
             img.onerror = () => reject(new Error('Gagal memuat file gambar.'));
             img.src = String(reader.result || '');
@@ -46,7 +46,7 @@ function LogoPicker({ value, onChange, compact = false, photo = false, maxSize, 
         setError('');
         setLoading(true);
         try {
-            onChange(await compressLogoFile(file, maxSize || (photo ? 1600 : 360), photo));
+            onChange(await compressLogoFile(file, maxSize || (photo ? 1200 : 360), photo));
         }
         catch (err) {
             setError(err && err.message ? err.message : 'Gagal memuat gambar.');
