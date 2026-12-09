@@ -40,16 +40,7 @@ function normalizeState(parsed) {
             piketSchedule: Array.isArray(parsed.piketSchedule) && parsed.piketSchedule.length > 0
                 ? parsed.piketSchedule
                 : DEFAULT_PIKET_SCHEDULE,
-            socialShowcase: {
-                ...DEFAULT_SOCIAL_SHOWCASE,
-                ...(parsed.socialShowcase || {}),
-                highlights: Array.isArray((_a = parsed.socialShowcase) === null || _a === void 0 ? void 0 : _a.highlights) && parsed.socialShowcase.highlights.length > 0
-                    ? fillDefaultImages(parsed.socialShowcase.highlights, DEFAULT_SOCIAL_SHOWCASE.highlights)
-                    : DEFAULT_SOCIAL_SHOWCASE.highlights,
-                feedPhotos: Array.isArray((_b = parsed.socialShowcase) === null || _b === void 0 ? void 0 : _b.feedPhotos) && parsed.socialShowcase.feedPhotos.length > 0
-                    ? fillDefaultImages(parsed.socialShowcase.feedPhotos, DEFAULT_SOCIAL_SHOWCASE.feedPhotos)
-                    : DEFAULT_SOCIAL_SHOWCASE.feedPhotos,
-            },
+            usernames: Array.isArray(parsed.usernames) ? parsed.usernames : DEFAULT_STATE.usernames,
             rating: { ...DEFAULT_STATE.rating, ...(parsed.rating || {}) },
         };
     }

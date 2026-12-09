@@ -5,7 +5,7 @@ const REMOTE_CACHE_KEY = STORAGE_KEY + '_remote_cache';
 // Login Creator: nick name diubah jadi email palsu di belakang layar (nick@kelas.local)
 const CREATOR_EMAIL_DOMAIN = 'kelas.local';
 // Setiap bagian data disimpan sebagai satu dokumen di koleksi "site"
-const SITE_KEYS = ['profile', 'chart', 'polaroids', 'kenangan', 'schedule', 'materi', 'fasilitas', 'mbgSchedule', 'piketSchedule', 'socialShowcase', 'gallery'];
+const SITE_KEYS = ['profile', 'chart', 'polaroids', 'kenangan', 'schedule', 'materi', 'fasilitas', 'mbgSchedule', 'piketSchedule', 'usernames', 'gallery'];
 // Batas dokumen Firestore 1 MB; sisakan ruang agar tidak gagal saat simpan
 const MAX_DOC_BYTES = 900000;
 let fbDb = null;
@@ -138,7 +138,7 @@ function siteSubset(state) {
         fasilitas: state.fasilitas,
         mbgSchedule: state.mbgSchedule,
         piketSchedule: state.piketSchedule,
-        socialShowcase: state.socialShowcase,
+        usernames: state.usernames,
         gallery: state.gallery,
     };
 }

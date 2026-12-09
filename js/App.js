@@ -164,13 +164,10 @@ function App() {
             piketSchedule: prev.piketSchedule.map((item) => item.id === nextPiketItem.id ? nextPiketItem : item),
         }));
     };
-    const handleSaveShowcase = (nextShowcase) => {
+    const handleSaveUsernames = (next) => {
         if (!isCreator)
             return;
-        setState((prev) => ({
-            ...prev,
-            socialShowcase: nextShowcase,
-        }));
+        setState((prev) => ({ ...prev, usernames: next }));
     };
     const handleSavePolaroid = (nextItem) => {
         if (!isCreator)
@@ -318,8 +315,8 @@ function App() {
                     React.createElement(ChatAnonim, { messages: state.messages, onSendMessage: handleSendMessage, isCreator: isCreator, onDeleteMessage: handleDeleteMessage }),
                     React.createElement(Rating, { rating: state.rating, onRate: handleRate })))),
             activeTab === 'mbg' && (React.createElement(MbgSection, { mbgSchedule: state.mbgSchedule, isCreator: isCreator, onSaveMbgDay: handleSaveMbgDay })),
-            activeTab === 'piket' && (React.createElement(PiketSection, { piketSchedule: state.piketSchedule, isCreator: isCreator, onSavePiketDay: handleSavePiketDay })),
-            activeTab === 'showcase' && (React.createElement(SocialPhotoShowcase, { showcase: state.socialShowcase, profile: state.profile, isCreator: isCreator, onSaveShowcase: handleSaveShowcase, onOpenAdmin: () => setAdminOpen(true) }))),
+            activeTab === 'usernames' && (React.createElement(UsernameList, { items: state.usernames, isCreator: isCreator, onSave: handleSaveUsernames })),
+            activeTab === 'piket' && (React.createElement(PiketSection, { piketSchedule: state.piketSchedule, isCreator: isCreator, onSavePiketDay: handleSavePiketDay }))),
         activeTab === 'home' ? React.createElement(CtaBand, { profile: state.profile }) : React.createElement("div", { className: "h-14" }),
         React.createElement(Footer, { onNavigate: setActiveTab, profile: state.profile, isCreator: isCreator, onOpenAdmin: () => setAdminOpen(true) }),
         React.createElement(BottomNav, { activeTab: activeTab, onSelectTab: setActiveTab }),

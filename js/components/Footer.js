@@ -11,6 +11,7 @@ function Footer({ profile, isCreator, onOpenAdmin, onNavigate }) {
                 { label: 'Jadwal Pelajaran', tab: 'schedule' },
                 { label: 'Jadwal MBG', tab: 'mbg' },
                 { label: 'Piket Kelas', tab: 'piket' },
+                { label: 'Username', tab: 'usernames' },
                 { label: 'Struktur Kelas', tab: 'structure' },
             ],
         },
@@ -18,7 +19,6 @@ function Footer({ profile, isCreator, onOpenAdmin, onNavigate }) {
             judul: 'Kegiatan',
             links: [
                 { label: 'Galeri Kelas', tab: 'gallery' },
-                { label: 'Foto Sorotan', tab: 'showcase' },
                 { label: 'Pesan Anonim', tab: 'community' },
                 { label: 'Rating Kelas', tab: 'community' },
             ],

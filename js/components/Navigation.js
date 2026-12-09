@@ -7,7 +7,7 @@ function Navbar({ activeTab, onSelectTab, profile }) {
         { id: 'community', label: 'Interaksi' },
         { id: 'mbg', label: 'MBG' },
         { id: 'piket', label: 'Piket' },
-        { id: 'showcase', label: 'Foto' },
+        { id: 'usernames', label: 'Username' },
     ];
     return (React.createElement("header", { className: "sticky top-0 z-30 border-b border-white/10 bg-black/85 backdrop-blur-md" },
         React.createElement("div", { className: "mx-auto flex max-w-5xl items-center justify-end px-4 py-3 pl-44 sm:justify-between sm:pl-48" },
@@ -29,7 +29,7 @@ function BottomNav({ activeTab, onSelectTab }) {
         { id: 'community', label: 'Chat' },
         { id: 'mbg', label: 'MBG' },
         { id: 'piket', label: 'Piket' },
-        { id: 'showcase', label: 'Foto' },
+        { id: 'usernames', label: 'Username' },
     ];
     return (React.createElement("nav", { "aria-label": "Navigasi bawah", className: "fixed bottom-0 inset-x-0 z-30 border-t border-white/10 bg-neutral-950/95 backdrop-blur-md md:hidden" },
         React.createElement("div", { className: "mx-auto grid max-w-md grid-cols-8" }, items.map((item) => {

@@ -21,7 +21,7 @@ const DEFAULT_STATE = {
     },
     mbgSchedule: DEFAULT_MBG_SCHEDULE,
     piketSchedule: DEFAULT_PIKET_SCHEDULE,
-    socialShowcase: DEFAULT_SOCIAL_SHOWCASE,
+    usernames: [],
     gallery: [
         {
             id: 'gal-1',
